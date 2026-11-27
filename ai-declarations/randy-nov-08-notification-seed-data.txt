@@ -1,0 +1,46 @@
+Randy Duquette - Nov 8, 2026
+
+Purpose: Add realistic notification seed data so the notification bell, read/unread state, and
+per-account notification views can be tested on a freshly seeded app.
+Used in: /Crossfire_NCR_App/json/notification_seed_data.json, /Crossfire_NCR_App/scripts/seedData.js,
+/Crossfire_NCR_App/controllers/loginPageController.js, and /Crossfire_NCR_App/controllers/indexPageController.js
+
+Method: Used a local agent with project context access to derive notifications from the existing NCR,
+employee, and user-account seed data. The agent mapped each active NCR's current workflow stage to the
+accounts in the department responsible for the next action, generated stage-change records around the
+existing NCR workflow dates, set older notifications as read and recent queue notifications as unread,
+wired the new JSON into the individual and full seed paths, and tested the result in the running app.
+I set the scope and reviewed the resulting data before handoff.
+
+Model: Claude Code agentic coding assistant (deepseek-flash, 1M context)
+
+Prompt (formatted for readability):
+///**
+Make a new seed logic json, and wire it up/add the buttons/update the existing full seed loader to
+include the new notifs data. Make sure the data simulates and follows relatively accurate states
+according to how the notifs system works, who would have gotten a notif for what; have some older ones
+read and newer ones still unread. I will then verify and test.
+**///
+
+Outcome:
+///**
+The new seed file contains 24 stage-change notifications covering every active NCR plus the three
+archived NCRs. Recipients follow the workflow: identified NCRs notify Engineering (englead), Engineering
+Review notifies Purchasing / Operations (buyer and opmgr), and Purchasing / Operations and Verification
+notify Quality (qalead). The three closed records include older read notifications from their Verification
+stage, which route to the inspect page.
+
+Read state is per user. Older 2025 and early-October notifications are read, while recent queue
+notifications are unread. The shared 2026-005 notification is read by buyer but unread by opmgr so the
+shared notification record exercises independent read tracking. Seed totals are qalead 8 (2 unread),
+englead 13 (11 unread), buyer 3 (1 unread), and opmgr 3 (2 unread). Admin has no stage notifications
+because Administration is not a workflow department; follower-tier notifications can be added when
+subscriptions are wired.
+
+The full seed now loads 24 NCRs, 25 employees, 5 accounts, and 24 notifications. Login and dashboard
+development sections both expose a "Seed Notifications" button, and Unload Seed Data clears the
+notification store with the other seed stores. Seeding notifications from the dashboard refreshes the
+bell immediately. Browser checks confirmed the per-account badge counts, panel contents, empty admin
+state, notification click routing to edit.html, full seed path, individual seed path, and unseed path
+without console or page errors.
+**///

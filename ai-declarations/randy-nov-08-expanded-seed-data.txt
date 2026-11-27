@@ -1,0 +1,31 @@
+Randy Duquette - Nov 8, 2026
+
+Purpose: Expand the employee and NCR seed data so the prototype has more varied owners and fuller stage-specific records out of the box.
+Used in: /Crossfire_NCR_App/json/employee_seed_data.json and /Crossfire_NCR_App/json/ncr_seed_data.json
+
+Method: Used a local agent with project context access to extend the seed JSON while matching the existing NCR model, workflow stages, and employee structure. The agent generated the additional employees and records, filled the expanded stage fields, checked the records against the workflow validation rules, and ran browser tests against the seeded app. I set the scope and reviewed the resulting data before handoff.
+
+Model: Claude Code agentic coding assistant (deepseek-flash, 1M context)
+
+Prompt (formatted for readability):
+///**
+Expand seed data by adding a few more employees and filling out some stuff from the expanded fields/models
+that were not added yet for their proper stage. Report when done. Gonna push this right to main so that seed 
+data can vary a bit more and be more accurate off the bat; test it before handoff and I'll PR after reviewing
+**///
+
+Outcome:
+///**
+The employee seed now contains 25 employees, with five people in each department. The NCR seed now contains 24
+records. Four new records cover Engineering Review, Purchasing / Operations, Verification, and Closed, and use
+the new employees as quality representatives, engineers, operations representatives, and inspectors.
+
+Existing records were updated with explicit current stages and versions, varied quality representatives and
+employee lists, and more complete optional fields for attachments and additional information. Advanced active
+records also received explicit closure fields. The resulting data was validated against the stage rules and
+tested in the running app: all 24 NCRs loaded without warnings, owner names varied across five quality
+representatives, the dashboard showed 24 total / 21 active / 3 closed, the archive contained the 3 closed
+records, inspect and edit pages populated the new stage fields correctly, the Quality/Engineering/Purchasing/
+Operations queues returned the expected records, and both the all-in-one and individual seed paths worked
+without console or page errors.
+**///

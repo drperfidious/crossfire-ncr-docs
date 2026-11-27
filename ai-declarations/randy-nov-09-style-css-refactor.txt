@@ -1,0 +1,41 @@
+Randy Duquette - Nov 9, 2026
+
+Purpose: Reorganize styles/style.css without changing the rendered design: move all top-level media
+queries into a dedicated bottom section, group them by the related component, preserve their original
+order, and clear the line-clamp compatibility diagnostics.
+
+Used in: /Crossfire_NCR_App/styles/style.css
+
+Method: Used a local agent with project context access to inspect the stylesheet structure, extract the
+22 top-level @media blocks with brace-aware parsing, remove them from their scattered locations, and
+append them under a single "Media queries" section with component labels. The original media-query
+order and each block's internal rule order were preserved. The agent also removed the orphaned
+"Small screens" heading, clarified the base "Responsive shell" heading, added a short file header, added
+blank lines between adjacent media blocks, and added the standard line-clamp property alongside the
+existing -webkit-line-clamp declarations. I set the scope, requested the reorganization, and will
+review the resulting diff before accepting it.
+
+Model: Claude Code agentic coding assistant (deepseek-flash, 1M context)
+
+Prompt (formatted for readability):
+//**
+please organize style.css, media query shit at the bottom, better organized
+sectioning close to related stuff with same order preserved when elements repeat in media queries
+and such
+**///
+
+Outcome:
+//**
+All 22 top-level media queries now live in one section at the bottom of style.css. They are grouped
+under labels for legacy small screens, page header, selected record height adjustments, notification
+panel, dialogs, account settings, attachments, form layout, responsive shell, email log, print, and
+reduced motion. The original order of the media blocks was preserved, as was the order of rules inside
+each block.
+
+The base stylesheet remains organized by component/page section. The old "Small screens" heading was
+removed because its media block moved to the bottom, the base responsive section was relabeled
+"Responsive shell base", and the file header now notes that media overrides live at the end. Standard
+line-clamp values were added beside the -webkit-line-clamp declarations for compatibility.
+
+Also hand verified before commit with testing on the app to make sure nothing was broken in the process.
+**///

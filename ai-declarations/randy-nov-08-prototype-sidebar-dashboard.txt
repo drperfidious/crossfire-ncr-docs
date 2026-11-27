@@ -1,0 +1,84 @@
+Randy Duquette - Nov 7-8, 2026
+
+Purpose: Prototype two possible left-sidebar/dashboard layouts for the NCR hub, then refine the chosen direction before adapting it to the real pages.
+Used in: Temporary prototype pages under /Crossfire_NCR_App/prototypes/ and /Crossfire_NCR_App/styles/prototype.css. These were design references; the approved visual language was later carried into the production pages under /Crossfire_NCR_App/.
+
+Method: Used a local agent with project context access for rapid prototype generation and iteration. I supplied the brief and design constraints, chose Prototype A, reviewed each round in the browser, and directed the changes. The assistant produced the mockup markup and styling and suggested layout/accessibility fixes; I decided what to keep, tested the interactions, and approved the final design. The prototype was refined over several rounds for layout, accessibility, filtering clarity, and overdue behavior.
+
+Model: Claude Code agentic coding assistant (deepseek-flash, 1M context)
+
+Prompt (formatted for readability):
+///**
+Alright i made my new pages/revamp branch. Here's the thing. We're supposed to do mobile first, but we got
+complaints about the desktop-to-tablet views. There's a lot of white space, and we got requested a letf-side
+menu instead of top. That's fine. I want you to prototype 2 versions (fast fake mockups) of what this side
+menu would look like on the index/hub page. I want the revamp to include the views page right into the hub
+while preserving the index's statistics stuff. The menu on the left obviously. Doesn't have to be super
+technical for the previews, but the idea is to have that side menu be dynamic and interactive. Think
+dashboard, modern but stick to the guns we already got dont go too far off base. The side menu should include
+nav options, but underneath we should have a dynamic section that populates the name/basic info of a selected
+NCR and give the context menu options in there instead of on click having the popout
+**///
+
+Follow-up prompts (excerpts):
+///**
+- "put prototype.css in styles folder, just make sure you ref it right"
+
+- "Your prototype is decent but let's perfect it. ... your HTML code for the bubbles and stuff is really bad,
+  not human. ... Less magic number bs and shapes, more CSS and native elements ... even wider menu ... center
+  the logo, rework the context menu a bit to beautify it ... research standards existing examples."
+
+- "add the same margin from the right to the left pls, really good tho"
+
+- "the hamburger menu close button doesn't work on desktop view ... you also have a lot of contrast issues
+  according to my waves check so you'll need to rework the palette to be mindful of such and compliant with
+  WCAG Level 2.0 AA at least, and AAA when you can get away with it"
+
+- "Pretty decent. Now what I wanna focus on is some final polish, for example filtering options could be a
+  bit confusing ... I feel like we need to think a bit about what to do with this. A label maybe, or more
+  clear presentation?"
+
+- "and then overdue, should we leave it as is or make the overdue dept linked as well so that people who cant
+  take actions on something dont get overdue in their views that are not relevant to their work"
+**///
+
+Outcome:
+///**
+Two clickable prototype versions were produced. I selected Prototype A and approved it after the review
+rounds. The final prototype established the wider left sidebar, centered brand, hub/queue layout,
+selected-record panel, clearer stage-versus-My-Queue filtering, department-scoped overdue banner,
+admin preview concept, and accessible colour palette. Those decisions became the reference for the
+production adaptation.
+
+I then took this prototype as a reference and began reworking our pages and controllers to adapt this new look.
+At the same time, I took the opportunity to wire in filtering/sorting since that was part of the redesign, and made admins
+able to change their departments at will to test/changes stuff quickly. Once the first page was wired in, I asked my agent to consolidate
+all the other pages with the revamp
+**///
+
+Randy Duquette - Nov 8, 2026
+
+Purpose: 
+Assisting with our design revamp while I work on other critical parts. Repetitive work, copy paste, and upgrade work on visuals based on my work, which was based 
+on the previously declared prototype. This is a huge time save on not-very-technical work. I reviewed each page manually and made sure its work was consistent with my 
+expectations and the project's architecture.
+
+Method: Used a local agent with project context access to help me finish repetitive work based on a provided reference and specifications.
+
+Model: Claude Code agentic coding assistant (deepseek-flash, 1M context)
+
+Prompt:
+///**
+The index and view page redesign is wired in fully with our new style, menu, and logic. I want you to take this work as a base and consolidate
+the rest of the pages (archive, create, edit) and make sure that the new style is applied to each page consistently based on the work already shown, into this new style. 
+Full report once you're done. Reuse logic where you can instead of adding new/unnecessary duplicates.
+**///
+
+Outcome:
+///**
+The model changed all the pages mentionned in the prompt to match the work I had done on the index and view pages. This saved me time while giving the 
+agent a reference to work from. This saved me time in implementing the revamp and allowed me to focus on the controllers, models, new additions, filtering and sorting, 
+and other non-design related stuff. Note that it also did some work on page controllers without me asking it to, but I kept this work as well since I saw no problems
+with how it coded them.
+**///
+

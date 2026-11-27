@@ -1,0 +1,68 @@
+Randy Duquette - Nov 10, 2026
+
+Purpose: Run a local, Copilot-style review of the full NCR closure/archive branch before submission, then
+apply the highest-priority review fixes locally. This declaration records the review prompt, the
+follow-up request to apply the fixes, and the resulting changes.
+
+Used in:
+/Crossfire_NCR_App/models/NCR.js
+/Crossfire_NCR_App/controllers/ncrController.js
+/Crossfire_NCR_App/controllers/editPageController.js
+/Crossfire_NCR_App/controllers/indexPageController.js
+/Crossfire_NCR_App/controllers/viewPageController.js
+/Crossfire_NCR_App/controllers/closureRequestController.js
+/Crossfire_NCR_App/styles/style.css
+
+Method: Used a local high-effort code-review agent with project context to review the full main...HEAD
+diff. The review reported 14 ranked findings. I then asked for the top set of
+findings to be applied. The AI patched those locally, without committing or pushing, and I reviewed the
+resulting diff manually before commit.
+
+Model: Claude Code agentic coding assistant (deepseek-flash, 1M context)
+
+Prompt (formatted for readability):
+//**
+is there a way you can run a copilot style review before I submit this since my copilot ran out and im
+probably the only one whos gonna bother reviewing anyways?
+**///
+
+Follow-up after the review and my request to apply the top-priority findings:
+//**
+please do
+**///
+
+Outcome:
+//**
+The review covered the branch diff from main, including the closure request model/controller, NCR
+permissions and archive paths, page wiring, notifications, filtering, stylesheet reorganisation, and
+the archive continuation flow. It produced 14 findings ranked by severity.
+
+The applied fixes were:
+
+1. Malformed closure request data no longer makes NCRController.load() skip the entire NCR. An
+   unreadable current request is preserved in closureRequestHistory, and malformed history entries
+   (including a non-array history container) are written back instead of being silently deleted.
+2. approveClosureRequest() now rejects a continuation NCR that has its own pending closure request.
+3. The edit page disables the Archive submit action at VERIFICATION while a closure request is pending,
+   including initial load, preview changes, and direct submit attempts.
+4. Overview and All NCRs now hide the next stage action only at VERIFICATION, not REWORK_EXECUTION,
+   matching the model rule that only the final archive transition is blocked.
+5. A closure-notification deep link no longer leaves the closure queue filtered to the single NCR after
+   the reviewer approves, rejects, or closes it.
+6. The mobile attachment appendix keeps the main-branch two-column layout at 640px and below; the
+   accidental one-column override introduced by the media-query reorder was removed.
+7. Trailing whitespace in closureRequestController.js was removed.
+
+Verification run locally:
+- node --check passed for every changed JavaScript file.
+- git diff --check passed.
+- A local Node test covered malformed current/history preservation, non-array history preservation,
+  controller load without skipping the NCR, the pending-continuation guard, normal approval, and archive
+  continuation creation.
+
+No browser automation was available in this environment, so the edit-page, queue, and deep-link guards
+were verified by code inspection. The remaining lower-priority findings from the review were documented
+but not applied in this pass.
+
+I manually reviewed all changes before committing.
+**///

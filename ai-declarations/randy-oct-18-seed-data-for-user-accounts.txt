@@ -1,0 +1,18 @@
+Randy Duquette - Oct 18, 2026
+
+Purpose: Create valid and useful seed data in JSON format to test the user account functions I am working on.
+Used in: /json/user_account_seed_data.json
+
+Method: Used a local agent with project context access to generate seed data accurately.
+Model: Vigil; My Personal Custom Distilled Fork of "ULTRATHINK-LONG Qwen3-Coder-Next 80B-A3B UD-IQ2_M" (at 128k TurboQuant)
+
+Prompt (formatted for readability):
+///**
+
+    Under /json/user_account_seed_data.json, generate seed data based on my UserAccount controller
+    Use implied preexisting employee IDs in /employee_seed_data.json, 
+    create at least 3 user accounts with 1 admin, in the format my test script expects.
+
+**///
+
+See /json/user_account_seed_data.json for output

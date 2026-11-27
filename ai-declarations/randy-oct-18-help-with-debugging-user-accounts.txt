@@ -1,0 +1,53 @@
+Randy Duquette - Oct 18, 2026
+Purpose: Debug my user account login not letting me actually login during tests.
+Used in: NOTHING COPIED, small changes made manually after understanding the issue
+
+Method: Used a local agent with project context access to accurately help debug a stubborn bug after failing to do so on a tight schedule.
+Model: Vigil; My Personal Custom Distilled Fork of "ULTRATHINK-LONG Qwen3-Coder-Next 80B-A3B UD-IQ2_M" (at 128k TurboQuant)
+
+Prompt (formatted for readability):
+///**
+    READYONLY REQUEST - DO NOT GENERATE OR EDIT CODE ON MY BEHALF
+
+    My UserAccounts login system is broken, the logic is wired and looks right but I seem to be hitting a snag where my login is not actually
+    going through for any saved UserAccounts. I tried admin / admin, which is the seed data creds saved for testing purposes, but
+    it falls on my "Unable to verify credentials. Please try again." error. I tried looking for the bug by adding some console output and
+    following the logic, but I can't seem to spot it and debugging output did not help so far.
+
+    Take a look for me, check from all angles and see if you can't spot it. You can make temp debug scripts to probe
+    but don't save them or discuss the code. Does the login html or controller need changes? Is it a problem with localStorage,
+    or POST on my http server? Please help, pinpoint the issue
+
+    Things I've tried so far:
+        - Verified credentials exist in user_account_seed_data.json (admin/admin)
+        - Checked navMenu.js fetch logic looks correct with proper form IDs and submit handler
+        - Verified login.html has correct form structure with id="login-form" and password field id="password"
+        - Script loads with defer attribute, no syntax errors detected
+        - Tested fetch path manually via browser console and curl - both return correct JSON data
+        - Tested login.html served correctly from both port 8888 and port 5500 (VS Code Live Server)
+        - Added console.log debugging statements to navMenu.js to trace execution flow
+        - Verified UserAccountController model validation passes for seeded data
+        - Confirmed sessionStorage is being set correctly when credentials match
+        - Checked Employee model ID handling to ensure type consistency across stored data
+**///
+
+Response:
+///**
+The login issue is caused by incorrect fetch path resolution. The navMenu.js file uses a relative path `../json/user_account_seed_data.json` to fetch the user account data, but this path resolves differently depending on which server you're using:
+
+- From your local server (port 8888), the page is served from `/Crossfire_NCR_App/login.html`
+- From VS Code's Live Server (port 5500), the page appears to be served from a different base path
+
+When `fetch('../json/user_account_seed_data.json')` is called, it resolves to `/json/user_account_seed_data.json` which doesn't exist (404 error), causing the "Unable to verify credentials" message even though the credentials are correct.
+
+The solution is to change the fetch path from a relative path (`../json/...`) to an absolute path (`/Crossfire_NCR_App/json/...`) so it works consistently regardless of which server is being used.
+
+Additional issues discovered during investigation:
+1. indexPageController.js is missing the `UserAccountController` import - needs to be added
+2. seedData.js has the same path resolution issue - needs absolute paths
+3. NCR model calls `.trim()` on number types when loading from localStorage - needs type checking in the constructor
+
+The core login logic itself is correct - it's purely a path resolution problem for the fetch call.
+**///
+
+Yup... A darn path resolution issue brought me down ;-;

@@ -1,0 +1,19 @@
+Ayden Sands - Nov 16th, 2026
+
+Purpose: Adding the same navigation open / close format that is the same for the mobile approach of the app.
+Used in: /Crossfire_NCR_App/styles/style.css
+
+Model: Claude
+
+Prompt (formatted for readability):
+///**
+    I want to add in the css that was recently formatted wehen it came down to adding in the navigation for the mobile format of the 
+    website. Please give me placement of code withoud touching any script, mainly css built code.  
+**///
+
+Prompt (formatted for readability):
+///**
+    Allow me to actualy place in a bar that removes the edit page's textboxes underneath their right selection. Also can you help me
+    shortent he style of them, they seem a bit disproportionately uncomfortable. 
+**///
+

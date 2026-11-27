@@ -1,0 +1,27 @@
+General AI Use Declaration
+
+Purpose:
+This declaration records the project's ongoing use of AI assistance for GitHub pull request review and
+local development support. It is intentionally undated because it describes the general workflow rather
+than one specific task.
+
+Used in:
+GitHub pull requests and the day-to-day development and debugging workflow for Crossfire NCR.
+
+GitHub Copilot Reviews:
+GitHub Copilot code review is used on pull requests to accelerate review, simplify changes, and cover our
+workflow more consistently. Small, low-risk fixes identified during review may be implemented and
+committed through Copilot to save time. Larger or higher-risk changes receive a closer manual review and
+are fixed outside Copilot. Copilot feedback and commits are reviewed before merge and are not treated as
+final approval.
+
+Local model assistance:
+A local model with project context is used to speed up general debugging and repetitive non-technical
+work, including tracing errors, summarizing logs, checking data consistency, and routine text or data
+cleanup. The local model is an assistance tool; its output is checked against the project requirements
+and verified before being accepted.
+
+Limits:
+AI assistance does not replace manual review of large changes, security-sensitive work, or approved
+project requirements. Changes suggested or produced with AI assistance are reviewed and tested before
+merge.

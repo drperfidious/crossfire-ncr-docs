@@ -1,0 +1,65 @@
+Randy Duquette - Nov 9, 2026
+
+Purpose: Build a reusable page helper that creates the popout dialogs for NCR closure request actions,
+reusing the existing closure model/controller instead of duplicating workflow or persistence logic.
+
+Used in: /Crossfire_NCR_App/utils/closureRequestDialog.js, called from the selected-record action
+handlers in /Crossfire_NCR_App/controllers/indexPageController.js and
+/Crossfire_NCR_App/controllers/viewPageController.js
+
+Method: Used a local agent with project context access to read the ClosureRequest model, NCR model,
+ClosureRequestController, NCRController, and the existing page/dialog patterns before implementing the
+helper. The helper was written as a generic dialog builder that collects the action-specific fields,
+validates them, and delegates through ClosureRequestController. Existing stylesheet dialogs, fields,
+buttons, pills, and palette were reused; small dialog-specific styles were added where needed. I set
+the scope and reviewed the resulting behavior.
+
+Model: Claude Code agentic coding assistant (deepseek-flash, 1M context)
+
+Prompt (formatted for readability):
+//**
+Read project files first to get an understanding of the NCR closure request logic. I want you to make
+me a helper under /utils/closureRequestDialog.js that does what it says on the tin. It's a generic page
+helper that will build a popout for various NCR closure request actions - requestClosureAction,
+approveClosureAction, rejectClosureAction. Pay close attention to the model/controller, I want you to
+use what's already there and not repeat duplicate logic. Closure requests and rejections need fields for
+notes/decisions, approval does not. Style it using our existing CSS/palettes style.css elements (you can
+adjust or add but use what's there if you can)
+**///
+
+Additional scope added during implementation:
+//**
+The controller's shipped policy also required a direct-close path for Admin, and for Quality at the
+Identified stage. closeDirectlyAction was therefore added alongside the three original actions.
+
+The approval dialog does not require a decision note, but it does include an optional decision note and
+an optional continuation NCR selector. Rejection requires a decision note, and direct close requires a
+reason/notes value.
+**///
+
+Outcome:
+//**
+The helper exports requestClosureAction, approveClosureAction, rejectClosureAction, and
+closeDirectlyAction. It builds native modal dialogs dynamically, appends them to document.body, and
+returns a Promise that resolves with the controller result on success or null on cancel/close.
+
+Request: reason select and note field. Other reasons are optional notes; OTHER requires an explanation.
+Approve: optional decision note, optional continuation select, and a current-request/history summary.
+Reject: required decision note and the same request/history summary.
+Direct close: required reason/notes field and an archive-not-delete warning.
+
+All actions delegate through ClosureRequestController; the helper does not write localStorage or
+duplicate closure state validation. The dialog builder handles unique field/dialog IDs, focus capture
+and restoration, Escape/cancel behavior, inline role="alert" errors, disabled buttons while saving, and
+a per-dialog busy guard that prevents double submission and prevents Escape from closing the dialog
+during an in-flight save. User-entered values are placed with textContent rather than HTML.
+
+The page controllers call the helper from selected-record actions. On a truthy result they reload NCR
+data, re-render the list and selected panel, and refresh the notification bell. A null result (cancel or
+native close) leaves the page unchanged. Dialog-specific styles reuse the existing department-dialog,
+field, dialog-actions, and palette classes, with small additions for dialog fields, request history, and
+the direct-close warning.
+
+
+I reviewed all AI work manually before accepting it as complete and tested it in-browser on the index/view pages.
+**///

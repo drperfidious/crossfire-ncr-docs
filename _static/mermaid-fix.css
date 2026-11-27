@@ -1,0 +1,29 @@
+/*
+ * Mermaid subgraph ("cluster") boxes should not draw a colored background box.
+ *
+ * Material for MkDocs renders each diagram into a *closed* shadow root and injects:
+ *
+ *     .cluster rect { fill: var(--md-default-fg-color--lightest);
+ *                     stroke: var(--md-default-fg-color--lighter); }
+ *
+ * A page stylesheet cannot pierce that closed shadow root, so we cannot set `fill`
+ * directly. Instead we override the CSS custom property the rule reads. That property
+ * is inherited through the shadow boundary from the shadow host.
+ *
+ * Material declares it on the element carrying the colour scheme attribute:
+ *
+ *     [data-md-color-scheme="slate"] { --md-default-fg-color--lightest: hsla(...); }
+ *
+ * (in both `main.css` for `default` and `palette.css` for `slate`). A bare `:root`
+ * declaration is inherited by that element, but the scheme-scoped declaration on the
+ * element itself wins. So we match Material's exact selector with `!important` and load
+ * after the theme CSS (extra_css is appended last). Both properties go transparent, so
+ * the cluster rect fills with the page background colour instead of the light-gray
+ * rectangles the other diagrams (no subgraph) do not have.
+ */
+:root,
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+    --md-default-fg-color--lightest: transparent !important;
+    --md-default-fg-color--lighter: transparent !important;
+}
